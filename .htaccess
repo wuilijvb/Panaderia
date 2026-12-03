@@ -1,5 +1,8 @@
 Options -Indexes
 RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(tests|output)(/|$) - [F,L]
+RewriteRule \.(sql|md|zip|py)$ - [F,L]
 RewriteRule ^api/?$ api.php?path= [QSA,L]
 RewriteRule ^api/(.+)$ api.php?path=$1 [QSA,L]
 <FilesMatch "^(schema|README|LICENSES).*\.(sql|md)$">

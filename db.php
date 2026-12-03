@@ -2,6 +2,11 @@
 declare(strict_types=1);
 date_default_timezone_set('America/Mexico_City');
 
+function rollbackTransaction(PDO $pdo): void {
+    // SQLite BEGIN IMMEDIATE se ejecuta por SQL, no por PDO::beginTransaction.
+    try { $pdo->exec('ROLLBACK'); } catch (PDOException $ignored) {}
+}
+
 function db(): PDO {
     $path = getenv('BAKERY_DB') ?: __DIR__ . '/data/panaderia.sqlite';
     if (!is_dir(dirname($path))) mkdir(dirname($path), 0770, true);
@@ -72,7 +77,7 @@ function db(): PDO {
         }
         $pdo->exec('COMMIT');
     } catch (Throwable $error) {
-        if ($pdo->inTransaction()) $pdo->exec('ROLLBACK');
+        rollbackTransaction($pdo);
         throw $error;
     }
     return $pdo;

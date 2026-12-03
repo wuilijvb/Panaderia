@@ -1,4 +1,23 @@
 PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS production (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ product_id INTEGER NOT NULL REFERENCES products(id),
+ user_id INTEGER NOT NULL REFERENCES users(id),
+ quantity INTEGER NOT NULL CHECK(quantity>0),
+ created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS day_closures (
+ day TEXT PRIMARY KEY,
+ user_id INTEGER NOT NULL REFERENCES users(id),
+ created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS waste (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ day TEXT NOT NULL REFERENCES day_closures(day),
+ product_id INTEGER NOT NULL REFERENCES products(id),
+ quantity INTEGER NOT NULL CHECK(quantity>0),
+ UNIQUE(day,product_id)
+);
 CREATE TABLE IF NOT EXISTS roles (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
  name TEXT NOT NULL UNIQUE CHECK(name IN ('Administrador','Cajero')),
