@@ -1,3 +1,5 @@
+> Antecedente de octubre de 2026. Estado vigente: [resumen y manual](06-RESUMEN-Y-MANUAL.md), actualizado el 03/12/2026. Producción, merma, semillas y pruebas ya se agregaron.
+
 # Datos y arquitectura de Miga
 
 El esquema real está en `schema.sql`; `db.php` aplica esquema, migraciones,
@@ -54,3 +56,12 @@ Para una BD nueva: definir BAKERY_DB en el entorno del proceso PHP apuntando
 a una ruta vacía y cargar la aplicación. No borrar la BD de trabajo para probar.
 El archivo .env.example es orientativo: PHP no lo carga automáticamente.
 Respaldar la BD con el servidor detenido. No versionar BD ni sesiones.
+
+## Tablas añadidas 03/12/2026
+
+production: id PK, product_id FK, user_id FK, quantity positiva, created_at.
+day_closures: day PK, user_id FK, created_at. waste: id PK, day FK,
+product_id FK, quantity positiva, combinación día/producto única.
+Total: 14 tablas. seed.sql reproduce roles/categorías/panes sin cuentas ni ventas.
+Los movimientos de merma usan tipo ajuste y motivo Merma por cierre diario,
+para mantener compatibilidad con el CHECK del esquema previo.

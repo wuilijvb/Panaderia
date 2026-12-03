@@ -1,3 +1,5 @@
+> Antecedente de octubre de 2026. Estado vigente: [resumen y manual](06-RESUMEN-Y-MANUAL.md), actualizado el 03/12/2026. Producción, merma, semillas y pruebas ya se agregaron.
+
 # Verificación del avance
 
 Fecha de revisión: 28/10/2026. Alcance: archivos de la aplicación y documentación.

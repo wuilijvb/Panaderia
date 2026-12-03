@@ -1,3 +1,5 @@
+> Antecedente de octubre de 2026. Estado vigente: [resumen y manual](06-RESUMEN-Y-MANUAL.md), actualizado el 03/12/2026. Producción, merma, semillas y pruebas ya se agregaron.
+
 # API real de Miga
 
 Contrato obtenido del código de `api.php`, revisión 28/10/2026. Esta tabla
@@ -62,3 +64,13 @@ credenciales incorrectas, 403 permisos/CSRF, 404 inexistente, 409 conflicto,
 observadas en la matriz de pruebas antes de declarar cumplimiento.
 Fechas AAAA-MM-DD, rangos de hasta 366 días y páginas de hasta 100 registros.
 Las rutas de producción/cierre/merma del plan aún no están implementadas.
+
+## Ampliación 03/12/2026
+
+Solo Administrador: GET production (día, cerrado, últimas 100 entradas), POST
+production con {"product_id":1,"quantity":5}, POST production/close con
+{"confirm":true}, GET reports/production-waste?from=AAAA-MM-DD&to=AAAA-MM-DD.
+El reporte devuelve data con id, name, stock, produced, sold, wasted.
+CSRF y cookie siguen siendo obligatorios. El cierre es único por día de México;
+rechaza duplicados con 422. Los cambios tras cierre también se rechazan con 422.
+Cajero obtiene 403 en estas rutas y solo ve sus ventas en sales y sales/{id}.

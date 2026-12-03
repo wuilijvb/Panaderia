@@ -1,3 +1,5 @@
+> Antecedente de octubre de 2026. Estado vigente: [resumen y manual](06-RESUMEN-Y-MANUAL.md), actualizado el 03/12/2026. Producción, merma, semillas y pruebas ya se agregaron.
+
 # Entrega y avance de Miga - Equipo 02
 
 Revisión: 28 de octubre de 2026. Fuente: Documentacion_Planeacion (1).pdf,
