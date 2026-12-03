@@ -19,6 +19,17 @@ Sistema local en español construido conservando la plantilla **Ember Table** de
 3. En el primer acceso crea el administrador local. El sistema no trae una contraseña predeterminada; elige una contraseña propia de al menos 12 caracteres y guárdala.
 4. Desde **Usuarios**, crea las cuentas de cajero y administrador que necesites.
 
+También puedes hacer doble clic en **ABRIR-XAMPP.cmd**: abre la URL que corresponde
+a esta carpeta dentro de `htdocs`. Si Apache está apagado, abre el panel de XAMPP
+para que pulses **Start** junto a Apache. Solo necesitas Apache; **no necesitas MySQL**,
+porque la base de datos es SQLite y se crea automáticamente en `data/`.
+
+La interfaz usa `api.php?resource=...`, por lo que las llamadas de la aplicación
+funcionan en subcarpetas sin depender de las rutas reescritas `/api/...`.
+Estas últimas siguen disponibles con la configuración normal de XAMPP.
+El archivo `INICIAR.cmd` es la alternativa con servidor PHP en el puerto 8087;
+para trabajar con Apache utiliza **ABRIR-XAMPP.cmd**.
+
 No hay autorregistro público para entrar a la caja: por seguridad, el administrador da de alta al personal desde **Usuarios**. Cada empleado inicia sesión con el usuario y contraseña que le asigne. Los clientes de la panadería se registran aparte desde **Clientes**.
 
 También se puede ejecutar desde esta carpeta:

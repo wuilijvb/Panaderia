@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory(prefix='miga-test-') as temp:
                     r=c.open(req);return r.status,json.loads(r.read())
                 except urllib.error.HTTPError as e:return e.code,json.loads(e.read())
             check(request('products')[0]==401,'anónimo rechazado')
+            direct=admin.open(base+'api.php?resource=auth/me')
+            check(direct.status==200 and json.loads(direct.read())['needs_setup'],'API directa compatible con XAMPP')
             password=secrets.token_urlsafe(20)
             check(request('setup','POST',{'name':'Pruebas Admin','username':'testadmin','password':password})[0]==201,'primer administrador')
             check(request('categories','POST',{'name':'Prueba'},csrf='invalid')[0]==403,'CSRF inválido')

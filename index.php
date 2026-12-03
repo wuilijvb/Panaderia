@@ -64,5 +64,5 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 <dialog id="entry-dialog"><form id="entry-form"><div class="dialog-header"><h2 id="entry-title">Nuevo registro</h2><button type="button" class="close-dialog" aria-label="Cerrar">×</button></div><div id="entry-fields"></div><button class="primary" type="submit">Guardar</button></form></dialog>
 <dialog id="ticket-dialog"><div id="ticket"></div><div class="ticket-actions"><button class="secondary close-dialog">Cerrar</button><button id="print" class="primary compact">Imprimir ticket</button></div></dialog>
 <dialog id="auth-dialog" class="auth-dialog"><div class="auth-card"><div class="auth-mark">MIGA<span>.</span></div><p class="label">PUNTO DE VENTA · ACCESO LOCAL</p><h2 id="auth-title">Bienvenido al mostrador</h2><p id="auth-copy">Inicia sesión para continuar.</p><form id="auth-form"><div id="auth-fields"></div><button class="primary" type="submit">Entrar <span>→</span></button><p id="auth-error" role="alert"></p></form></div></dialog>
-<script src="template/js/main.js" defer></script><script src="app.js?v=7" defer></script>
+<script src="template/js/main.js" defer></script><script src="app.js?v=8" defer></script>
 </body></html>

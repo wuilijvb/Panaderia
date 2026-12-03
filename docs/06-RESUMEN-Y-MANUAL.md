@@ -41,6 +41,19 @@ después de activar Apache. Otra opción: doble clic en INICIAR.cmd (busca PHP e
 PATH y ubicaciones habituales de XAMPP), o `php -S 127.0.0.1:8087 router.php`.
 Abre http://127.0.0.1:8087/. Requiere PHP 8.1+, PDO SQLite y mbstring.
 
+Para abrirla específicamente con XAMPP, usa **ABRIR-XAMPP.cmd**. El lanzador
+resuelve la URL de la carpeta dentro de htdocs; en esta instalación corresponde
+a http://localhost/hotel/panaderia/. Es necesario activar únicamente Apache.
+La aplicación continúa utilizando SQLite; no requiere MySQL ni importar una BD
+en phpMyAdmin. La interfaz llama a `api.php?resource=...` y no depende de la
+reescritura de URL para conectarse a la API.
+
+Verificación XAMPP (03/12/2026): Apache 2.4.58/PHP 8.2.12, HTML/API/CSS/WebP con
+respuesta 200; archivos privados de data, .env, tests y output bloqueados con 403.
+Se verificó una sesión existente y el catálogo con ocho imágenes cargadas en
+`http://127.0.0.1/hotel/panaderia/` (Apache, sin el puerto 8087).
+La suite aislada ahora contiene 37 comprobaciones aprobadas, incluida la API directa.
+
 El ZIP no contiene la BD privada: el primer acceso inicializa tablas y panes
 de demostración y pide crear administrador con una contraseña de 12 caracteres
 como mínimo. No existe una contraseña predeterminada. Desde Usuarios crea un
