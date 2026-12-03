@@ -7,7 +7,7 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf'],ENT_QUOTES,'UTF-8') ?>">
 <title>Miga · Panadería y punto de venta</title><meta name="description" content="Panadería Miga: catálogo, caja e inventario.">
-<link rel="stylesheet" href="template/css/style.css"><link rel="stylesheet" href="bakery.css?v=3"><link rel="stylesheet" href="program.css?v=3">
+<link rel="stylesheet" href="template/css/style.css"><link rel="stylesheet" href="bakery.css?v=3"><link rel="stylesheet" href="program.css?v=3"><link rel="stylesheet" href="visual.css?v=1">
 </head><body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header" data-header>
@@ -21,7 +21,7 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
  <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span class="sr-only">Abrir menú</span></button>
 </header>
 <main id="main">
-<section class="hero" id="top"><div class="hero-image"><img src="template/images/hero-ember.svg" alt="Composición artística en tonos cálidos de la plantilla Ember Table" width="1200" height="1300"></div><div class="hero-copy"><div class="hero-kicker"><span>Panadería artesanal</span><span>Hecho cada día</span></div><h1>Harina.<br><em>Horno.</em><br>Buen pan.</h1><div class="hero-bottom"><p>El pan de todos los días, recién hecho. Elige tus favoritos y prepara tu venta desde nuestro mostrador.</p><a class="round-button" href="#mostrador" data-view="pos"><span>Mostrador</span><b>↗</b></a></div></div><div class="hero-note" aria-hidden="true">MIGA / PAN ARTESANAL / RECIÉN HORNEADO</div></section>
+<section class="hero" id="top"><div class="hero-image"><img src="assets/bread/hero-bakery.webp" alt="Selección de conchas, croissants y panes artesanales sobre una mesa de panadería" width="1536" height="1024" fetchpriority="high"></div><div class="hero-copy"><div class="hero-kicker"><span>Panadería artesanal</span><span>Hecho cada día</span></div><h1>Harina.<br><em>Horno.</em><br>Buen pan.</h1><div class="hero-bottom"><p>El pan de todos los días, recién hecho. Elige tus favoritos y prepara tu venta desde nuestro mostrador.</p><a class="round-button" href="#mostrador" data-view="pos"><span>Mostrador</span><b>↗</b></a></div></div><div class="hero-note" aria-hidden="true">MIGA / PAN ARTESANAL / RECIÉN HORNEADO</div></section>
 <section class="marquee" aria-hidden="true"><div>MASA · TIEMPO · HORNO · PAN DULCE · PAN ARTESANAL · MASA · TIEMPO · HORNO · PAN DULCE · PAN ARTESANAL ·</div></section>
 <section class="menu-section section" id="mostrador">
  <div class="menu-heading"><div><p class="label">01 / Nuestro mostrador</p><h2 id="view-title">Tablero</h2></div><div class="account-box"><p id="date"></p><span id="current-user"></span><button id="logout" class="text-button" type="button">Cerrar sesión</button></div></div>
@@ -64,5 +64,5 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 <dialog id="entry-dialog"><form id="entry-form"><div class="dialog-header"><h2 id="entry-title">Nuevo registro</h2><button type="button" class="close-dialog" aria-label="Cerrar">×</button></div><div id="entry-fields"></div><button class="primary" type="submit">Guardar</button></form></dialog>
 <dialog id="ticket-dialog"><div id="ticket"></div><div class="ticket-actions"><button class="secondary close-dialog">Cerrar</button><button id="print" class="primary compact">Imprimir ticket</button></div></dialog>
 <dialog id="auth-dialog" class="auth-dialog"><div class="auth-card"><div class="auth-mark">MIGA<span>.</span></div><p class="label">PUNTO DE VENTA · ACCESO LOCAL</p><h2 id="auth-title">Bienvenido al mostrador</h2><p id="auth-copy">Inicia sesión para continuar.</p><form id="auth-form"><div id="auth-fields"></div><button class="primary" type="submit">Entrar <span>→</span></button><p id="auth-error" role="alert"></p></form></div></dialog>
-<script src="template/js/main.js" defer></script><script src="app.js?v=6" defer></script>
+<script src="template/js/main.js" defer></script><script src="app.js?v=7" defer></script>
 </body></html>

@@ -2,6 +2,20 @@
 
 Actualización: 3 de diciembre de 2026. Aplicación académica local PHP/SQLite.
 
+### Presentación visual actualizada
+
+La caja incluye ocho imágenes fotorrealistas ilustrativas generadas por IA,
+con miniaturas en Productos e Inventario. La portada y el acceso usan una nueva
+imagen de panadería; los colores, las tarjetas y los controles conservan una
+paleta cálida de crema, café y terracota. Los archivos están optimizados en WebP
+y se sirven localmente desde `assets/bread/`. La procedencia y prompts se
+documentan en `assets/bread/README.md`.
+
+Se revisó la caja en 1440 y 390 píxeles de ancho, sin desbordamiento horizontal.
+Las ocho imágenes cargaron correctamente. La búsqueda de conchas mostró dos
+productos y agregar una concha de vainilla calculó $14.00 en el carrito; después
+se vació el carrito sin registrar una venta ni modificar inventario.
+
 Miga organiza la caja de una panadería: productos y categorías, usuarios con
 roles, clientes y puntos, carrito, efectivo y registro de tarjeta, ticket,
 cancelaciones, inventario, producción, merma, auditoría, gráficas y reportes.
